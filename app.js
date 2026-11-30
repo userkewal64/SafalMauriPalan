@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.scrollTop = 0;
 
   initLanguageSwitcher();
+  initChyuriAvailabilityNotification();
   initGlobalNavigation();
   initHeroBottlesInteraction();
   initGalleryLightbox();
@@ -74,6 +75,10 @@ const translations = {
     foot_contact_title: "सम्पर्क जानकारी",
     foot_hours: "खुल्ने समय: हप्ताको ७ दिन, बिहान ७:०० देखि साँझ ७:०० सम्म",
     foot_rights: "© २०२६ Safal Mauri Palan. सर्वाधिकार सुरक्षित।",
+    toast_availability_title: "चिउरीको मह अब उपलब्ध!",
+    toast_introduction_message: "हाम्रो नयाँ परिचयको रूपमा <strong>चिउरीको मह</strong> प्रस्तुत गर्दैछौँ।",
+    toast_stock_message: "हाल स्टकमा उपलब्ध एकमात्र महको प्रकार।",
+    toast_close: "सूचना बन्द गर्नुहोस्",
 
     // --- PAGE 1: INDEX.HTML (HOMEPAGE) ---
     home_badge: "सफल मौरी पालन • इटहरी-४, सुनसरी",
@@ -95,7 +100,7 @@ const translations = {
     home_bottle1_price: "रु. १२००",
     home_bottle2_name: "Itahari Honey – ५०० ग्राम",
     home_bottle2_price: "रु. ६००",
-    home_varieties_available_lbl: "उपलब्ध प्रकारहरू:",
+    home_varieties_available_lbl: "हाल उपलब्ध मह: चिउरीको मह",
     home_var_mustard: "तोरीको मह",
     home_var_litchi: "लिचीको मह",
     home_var_multi: "बहुफुली मह",
@@ -119,9 +124,9 @@ const translations = {
     // --- PAGE 2: OURPRODUCTS.HTML (HONEY VARIETIES & CATALOGUE) ---
     prod_hero_label: "शुद्ध र प्राकृतिक मह",
     prod_hero_title: "महका <span class=\"gold-gradient-text\">प्राकृतिक प्रकारहरू</span>",
-    prod_hero_desc: "सफल मौरी पालन द्वारा उत्पादित Itahari Honey का ३ प्राकृतिक प्रकारहरू र आधिकारिक साइजहरू।",
+    prod_hero_desc: "सफल मौरी पालनको मह संग्रहमा रहेका चारवटै प्राकृतिक प्रकारहरूका बारेमा जान्नुहोस्।",
     prod_sources_header: "Itahari Honey का प्राकृतिक फूलका स्रोतहरू",
-    prod_sources_sub: "कुनै बाह्य मिसावट बिना संकलित शुद्ध र प्राकृतिक मह।",
+    prod_sources_sub: "यो खण्डले सम्पूर्ण चार प्रकार देखाउँछ; हाल बिक्रीका लागि चिउरीको मह मात्र उपलब्ध छ।",
     
     prod_mustard_title: "Mustard Honey (तोरीको मह)",
     prod_mustard_desc: "हाम्रो Mustard Honey तोरीका फूलहरूबाट संकलन गरिन्छ। यसको स्वाद स्वाभाविक रूपमा मीठो र सुगन्ध प्राकृतिक हुन्छ। चिसो मौसममा यो जम्नु शुद्ध महको स्वाभाविक गुण हो।",
@@ -135,27 +140,33 @@ const translations = {
     prod_litchi_p2: "स्वाद: हल्का र सुगन्धित",
     prod_litchi_p3: "रङ्ग: सफा एम्बर (Clear Amber)",
 
-    prod_multi_title: "Multifloral Honey (बहुफुली मह)",
-    prod_multi_desc: "हाम्रो Multifloral Honey मौसमअनुसार विभिन्न प्राकृतिक फूलहरूबाट संकलन गरिएको मिश्रण हो। यसमा विविध फूलहरूको सन्तुलित स्वाद र सुगन्ध पाइन्छ।",
+    prod_multi_title: "बहुपुष्पीय / जंगली मह (Multifloral Honey)",
+    prod_multi_desc: "हाम्रो Multifloral Honey मौसमअनुसार विभिन्न जंगली तथा प्राकृतिक फूलहरूबाट संकलन गरिएको मिश्रण हो। यसमा विविध फूलहरूको सन्तुलित स्वाद र सुगन्ध पाइन्छ।",
     prod_multi_p1: "फूलको स्रोत: विभिन्न जंगली फूलहरू (Wildflowers)",
     prod_multi_p2: "स्वाद: सन्तुलित र विशेष बास्नादार",
     prod_multi_p3: "रङ्ग: गाढा सुनौलो एम्बर (Rich Golden Amber)",
 
+    prod_chyuri_title: "चिउरीको मह (Indian Butter Tree Honey)",
+    prod_chyuri_desc: "चिउरीको मह स्थानीय रूपमा चिउरी भनिने Indian Butter Tree का फूलबाट मौरीले संकलन गर्ने प्राकृतिक मह हो। यसको आफ्नै विशेष स्वाद, सुगन्ध र प्राकृतिक रङ्ग हुन्छ।",
+    prod_chyuri_p1: "फूलको स्रोत: चिउरी (Indian Butter Tree)",
+    prod_chyuri_p2: "स्वाद: हल्का, कोमल र प्राकृतिक फूलको सुगन्धयुक्त",
+    prod_chyuri_p3: "रङ्ग: हल्का सुनौलोदेखि एम्बर (Light Golden Amber)",
+
     prod_cat_label: "उत्पादन क्याटलग",
-    prod_cat_title: "Itahari Honey का <span class=\"gold-gradient-text\">आधिकारिक बोतलहरू</span>",
-    prod_cat_desc: "सफल मौरी पालन द्वारा उत्पादित १ के.जी. र ५०० ग्रामका आधिकारिक ग्लास जारहरू।",
+    prod_cat_title: "Itahari Honey: हाल उपलब्ध <span class=\"gold-gradient-text\">चिउरीको मह</span>",
+    prod_cat_desc: "Itahari Honey ब्रान्डअन्तर्गत चिउरीको मह हाल १ के.जी. र ५०० ग्रामका ग्लास जारमा उपलब्ध छ।",
     prod_1kg_title: "Itahari Honey – १ के.जी. Jar",
-    prod_1kg_sub: "उत्पादक: सफल मौरी पालन, इटहरी",
     prod_1kg_price: "रु. १२००",
     prod_badge1: "सर्वाधिक रुचाइएको (१ के.जी.)",
     prod_badge2: "पारिवारिक साइज (५०० ग्राम)",
     prod_500g_title: "Itahari Honey – ५०० ग्राम Jar",
-    prod_500g_sub: "उत्पादक: सफल मौरी पालन, इटहरी",
     prod_500g_price: "रु. ६००",
-    prod_sources_title: "उपलब्ध प्राकृतिक प्रकारहरू:",
+    prod_sources_title: "हाल बिक्रीका लागि उपलब्ध:",
     prod_source_1: "१. तोरीको मह (Mustard Honey)",
     prod_source_2: "२. लिचीको मह (Litchi Honey)",
-    prod_source_3: "३. बहुफुली मह (Multifloral Honey)",
+    prod_source_3: "३. बहुपुष्पीय / जंगली मह (Multifloral Honey)",
+    prod_source_4: "४. चिउरीको मह (Chyuri Honey)",
+    prod_available_chyuri: "चिउरीको मह (Chyuri Honey)",
     prod_order_btn: "WhatsApp मा अर्डर गर्नुहोस्",
     prod_call_btn: "फोनबाट अर्डर गर्नुहोस्",
     prod_purity_tip: "<strong>शुद्धता जानकारी:</strong> चिसो मौसममा मह जम्नु शुद्ध महको प्राकृतिक गुण हो। यसलाई पुनः तरल बनाउन सिसीलाई मनतातो पानीमा केही समय राख्न सक्नुहुन्छ।",
@@ -287,6 +298,10 @@ const translations = {
     foot_contact_title: "Contact Information",
     foot_hours: "Opening Hours: 7 Days a Week, 7:00 AM – 7:00 PM",
     foot_rights: "© 2026 Safal Mauri Palan. All rights reserved.",
+    toast_availability_title: "Introducing Chyuri Honey!",
+    toast_introduction_message: "Discover <strong>Chyuri Honey</strong>, a newly introduced honey source at Safal Mauri Palan.",
+    toast_stock_message: "Currently, it is the only honey variety available in stock.",
+    toast_close: "Close announcement",
 
     // --- PAGE 1: INDEX.HTML (HOMEPAGE) ---
     home_badge: "Safal Mauri Palan • Itahari-4, Sunsari",
@@ -308,7 +323,7 @@ const translations = {
     home_bottle1_price: "Rs. 1200",
     home_bottle2_name: "Itahari Honey – 500 g",
     home_bottle2_price: "Rs. 600",
-    home_varieties_available_lbl: "Available Varieties:",
+    home_varieties_available_lbl: "Currently Available: Chyuri Honey",
     home_var_mustard: "Mustard Honey",
     home_var_litchi: "Litchi Honey",
     home_var_multi: "Multifloral Honey",
@@ -332,9 +347,9 @@ const translations = {
     // --- PAGE 2: OURPRODUCTS.HTML (HONEY VARIETIES & CATALOGUE) ---
     prod_hero_label: "Pure Honey",
     prod_hero_title: "Honey <span class=\"gold-gradient-text\">Varieties</span>",
-    prod_hero_desc: "The three natural floral varieties of Itahari Honey and official packaging sizes produced by Safal Mauri Palan.",
+    prod_hero_desc: "Explore all four natural honey varieties in the Safal Mauri Palan collection.",
     prod_sources_header: "Natural Floral Sources of Itahari Honey",
-    prod_sources_sub: "Harvested pure and natural without artificial additives to preserve authentic aroma and taste.",
+    prod_sources_sub: "This is the complete four-variety collection; only Chyuri Honey is currently available for purchase.",
     
     prod_mustard_title: "Mustard Honey",
     prod_mustard_desc: "Our Mustard Honey is collected from mustard blossoms. It has a naturally sweet taste and distinct aroma. Becoming solid in colder weather is a natural characteristic of pure honey.",
@@ -348,27 +363,33 @@ const translations = {
     prod_litchi_p2: "Taste: Light & Fragrant",
     prod_litchi_p3: "Color: Clear Amber",
 
-    prod_multi_title: "Multifloral Honey",
-    prod_multi_desc: "Our Multifloral Honey is collected from a seasonal blend of diverse blossoms. It offers a balanced taste and distinct natural aroma.",
+    prod_multi_title: "Multifloral (Wild/Jungali) Honey",
+    prod_multi_desc: "Our Multifloral Honey is collected from a seasonal blend of diverse wildflowers. It offers a balanced taste and distinct natural aroma.",
     prod_multi_p1: "Floral Source: Diverse Wildflowers",
     prod_multi_p2: "Taste: Balanced & Aromatic",
     prod_multi_p3: "Color: Rich Golden Amber",
 
+    prod_chyuri_title: "Chyuri Honey (Indian Butter Tree Honey)",
+    prod_chyuri_desc: "Chyuri Honey is a natural honey collected by bees from the flowers of the Indian Butter Tree, locally known as Chyuri in Nepal. It has a distinctive natural taste, aroma, and colour.",
+    prod_chyuri_p1: "Flower Source: Chyuri (Indian Butter Tree)",
+    prod_chyuri_p2: "Taste: Mild, delicate, and naturally floral",
+    prod_chyuri_p3: "Colour: Light Golden Amber",
+
     prod_cat_label: "Product Catalogue",
-    prod_cat_title: "Branded Bottles of <span class=\"gold-gradient-text\">Itahari Honey</span>",
-    prod_cat_desc: "Official 1 kg and 500 g glass jars produced by Safal Mauri Palan in Itahari-4, Sunsari.",
+    prod_cat_title: "Itahari Honey: Currently Available <span class=\"gold-gradient-text\">Chyuri Honey</span>",
+    prod_cat_desc: "Chyuri Honey is the only variety currently available under the Itahari Honey brand, in 1 kg and 500 g jars.",
     prod_1kg_title: "Itahari Honey – 1 kg Jar",
-    prod_1kg_sub: "Producer: Safal Mauri Palan, Itahari",
     prod_1kg_price: "Rs. 1200",
     prod_badge1: "1 kg Jar",
     prod_badge2: "500 g Jar",
     prod_500g_title: "Itahari Honey – 500 g Jar",
-    prod_500g_sub: "Producer: Safal Mauri Palan, Itahari",
     prod_500g_price: "Rs. 600",
-    prod_sources_title: "Available Floral Varieties:",
+    prod_sources_title: "Currently available for purchase:",
     prod_source_1: "1. Mustard Honey",
     prod_source_2: "2. Litchi Honey",
-    prod_source_3: "3. Multifloral Honey",
+    prod_source_3: "3. Multifloral (Wild/Jungali) Honey",
+    prod_source_4: "4. Chyuri Honey (Indian Butter Tree Honey)",
+    prod_available_chyuri: "Chyuri Honey (Indian Butter Tree Honey)",
     prod_order_btn: "Order on WhatsApp",
     prod_call_btn: "Call to Order",
     prod_purity_tip: "<strong>Purity Note:</strong> Pure honey naturally solidifies in cold temperatures. To gently liquefy it, place the jar in a bowl of warm water for a few minutes.",
@@ -552,6 +573,13 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n-ph');
     if (dict[key]) {
       el.setAttribute('placeholder', dict[key]);
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (dict[key]) {
+      el.setAttribute('aria-label', dict[key]);
     }
   });
 }
@@ -764,9 +792,9 @@ function initWhatsAppHelpers() {
 
       let msgText = '';
       if (currentLang === 'ne') {
-        msgText = `नमस्ते Safal Mauri Palan!\nम Itahari Honey अर्डर गर्न चाहन्छु:\n• Packaging: ${weight} Jar (${price})\nकृपया उपलब्ध variety (Mustard / Litchi / Multifloral) र डेलिभरी जानकारी दिनुहोला।`;
+        msgText = `नमस्ते Safal Mauri Palan!\nम चिउरीको मह अर्डर गर्न चाहन्छु:\n• Packaging: ${weight} Jar (${price})\nकृपया चिउरीको महको उपलब्धता र डेलिभरी जानकारी दिनुहोला।`;
       } else {
-        msgText = `Namaste Safal Mauri Palan!\nI would like to order Itahari Honey:\n• Packaging: ${weight} Jar (${price})\nPlease confirm the available floral variety (Mustard / Litchi / Multifloral) and delivery options.`;
+        msgText = `Namaste Safal Mauri Palan!\nI would like to order Chyuri Honey:\n• Packaging: ${weight} Jar (${price})\nPlease confirm Chyuri Honey availability and delivery options.`;
       }
 
       window.open(`https://wa.me/${primaryPhone}?text=${encodeURIComponent(msgText)}`, '_blank');
@@ -830,6 +858,44 @@ try {
    Fluidly follows cursor / touch with fluttering wings and natural hovering.
    Offset so it never obstructs cursor, buttons, links, or text.
    -------------------------------------------------------------------------- */
+function initChyuriAvailabilityNotification() {
+  const storageKey = 'smp_chyuri_introduction_stock_notification_shown';
+  try {
+    if (sessionStorage.getItem(storageKey)) return;
+    sessionStorage.setItem(storageKey, 'true');
+  } catch (error) {
+    console.warn('Could not save the Chyuri availability notification session state.', error);
+  }
+
+  const toast = document.createElement('aside');
+  toast.className = 'chyuri-announcement';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.innerHTML = `
+    <span class="chyuri-announcement-icon" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
+    <div class="chyuri-announcement-copy">
+      <h2 data-i18n="toast_availability_title">चिउरीको मह अब उपलब्ध!</h2>
+      <p data-i18n-html="toast_introduction_message">हाम्रो नयाँ परिचयको रूपमा <strong>चिउरीको मह</strong> प्रस्तुत गर्दैछौँ।</p>
+      <p data-i18n="toast_stock_message">हाल स्टकमा उपलब्ध एकमात्र महको प्रकार।</p>
+    </div>
+    <button class="chyuri-announcement-close" type="button" data-i18n-aria-label="toast_close" aria-label="सूचना बन्द गर्नुहोस्">&times;</button>
+  `;
+  document.body.appendChild(toast);
+  setLanguage(currentLang);
+
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    toast.classList.remove('is-visible');
+    window.setTimeout(() => toast.remove(), 320);
+  };
+
+  toast.querySelector('.chyuri-announcement-close').addEventListener('click', dismiss);
+  window.requestAnimationFrame(() => toast.classList.add('is-visible'));
+  window.setTimeout(dismiss, 8500);
+}
+
 function initFlyingBee() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;

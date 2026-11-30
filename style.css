@@ -1019,6 +1019,123 @@ html[lang="en"] .nav-links .nav-link {
   transform: translate3d(-200px, -200px, 0);
 }
 
+.chyuri-announcement {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  z-index: 100001;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 30px;
+  align-items: start;
+  gap: 12px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 17px 15px;
+  color: #fffaf0;
+  background: #17140f;
+  border: 1px solid rgba(232, 170, 53, 0.56);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(27, 18, 8, 0.32), inset 0 0 0 1px rgba(232, 170, 53, 0.07);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.chyuri-announcement::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  content: "";
+  background: linear-gradient(180deg, #f3cf75, #c9851e);
+  border-radius: 0 3px 3px 0;
+}
+
+.chyuri-announcement.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.chyuri-announcement-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  color: #f0bf55;
+  background: rgba(232, 170, 53, 0.12);
+  border: 1px solid rgba(232, 170, 53, 0.28);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.chyuri-announcement-copy h2 {
+  margin: 0 0 5px;
+  color: #f0bf55;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.35;
+}
+
+.chyuri-announcement-copy p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.chyuri-announcement-copy p + p {
+  margin-top: 6px;
+  color: #e8d8b7;
+  font-size: 0.87rem;
+}
+
+.chyuri-announcement-copy strong {
+  color: #f3cf75;
+  font-size: 1.04em;
+  font-weight: 700;
+}
+
+.chyuri-announcement-close {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #e8d8b7;
+  font-size: 1.35rem;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  place-items: center;
+}
+
+.chyuri-announcement-close:hover,
+.chyuri-announcement-close:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 600px) {
+  .chyuri-announcement {
+    top: 82px;
+    right: 16px;
+    gap: 9px;
+    padding: 13px 12px;
+  }
+
+  .chyuri-announcement-copy p {
+    font-size: 0.87rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chyuri-announcement {
+    transition-duration: 0.01ms;
+  }
+}
+
 .realistic-bee-svg {
   width: 100%;
   height: 100%;
@@ -1088,7 +1205,7 @@ html[lang="en"] .nav-links .nav-link {
 /* Variety Cards */
 .varieties-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 26px;
 }
 
@@ -1103,6 +1220,20 @@ html[lang="en"] .nav-links .nav-link {
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-card);
+}
+
+.variety-image-wrap {
+  height: 150px;
+  margin: -30px -26px 22px;
+  overflow: hidden;
+  background: var(--bg-forest-light);
+}
+
+.variety-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .variety-card::before {
@@ -1263,12 +1394,6 @@ html[lang="en"] .nav-links .nav-link {
 .product-name {
   font-size: 1.5rem;
   margin-bottom: 4px;
-}
-
-.product-producer-tag {
-  font-size: 0.82rem;
-  color: var(--honey-light);
-  margin-bottom: 12px;
 }
 
 .product-price {
