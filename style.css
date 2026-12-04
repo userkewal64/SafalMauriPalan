@@ -1373,9 +1373,9 @@ html[lang="en"] .nav-links .nav-link {
 }
 
 .product-badge {
-  position: absolute;
-  top: 18px;
-  right: 18px;
+  position: static;
+  align-self: center;
+  margin-bottom: 14px;
   background: linear-gradient(135deg, var(--honey-primary), var(--honey-amber));
   color: #ffffff;
   font-size: 0.78rem;
@@ -2975,21 +2975,38 @@ html[lang="en"] .nav-links .nav-link {
 /* Extra-Small Phones (<= 359px, e.g. 320px): prevent 2-column card cramping */
 @media (max-width: 359px) {
   .navbar .container {
-    padding: 0 10px;
-    gap: 6px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .nav-brand {
+    gap: 7px;
   }
 
   .brand-logo-frame {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
   .brand-company-name {
-    font-size: 0.94rem;
+    font-size: 0.9rem;
   }
 
   .brand-product-sub {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
+  }
+
+  .nav-cta-group {
+    gap: 4px;
+  }
+
+  .nav-toggle {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 4px;
+    font-size: 1.15rem;
   }
 
   .lang-btn {
